@@ -1,0 +1,264 @@
+.filters {
+  width: clamp(200px, 20vw, 280px);
+  flex-shrink: 0;
+  position: sticky;
+  top: 180px;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.filter-section {
+  margin-bottom: 1.5rem;
+}
+
+.filter-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.clear-btn {
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.clear-btn:hover {
+  text-decoration: underline;
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.filter-btn .count {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-left: 0.5rem;
+}
+
+/* Preferences section */
+.prefs-section {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.prefs-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prefs-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.prefs-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.prefs-btn.save {
+  background: var(--accent-gradient);
+  border: none;
+  color: white;
+}
+
+.prefs-btn.save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.prefs-btn.clear {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.prefs-btn.clear:hover {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+
+.prefs-note {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0.5rem 0 0;
+  opacity: 0.7;
+}
+
+/* Mobile header - hidden on desktop */
+.filters-mobile-header {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .filters {
+    width: 100%;
+    position: static;
+    max-height: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .filters-mobile-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .filters-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filters-toggle:hover {
+    border-color: var(--accent);
+  }
+
+  .filters-toggle .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+  }
+
+  .filters-toggle .chevron {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+
+  .filters-toggle .chevron.up {
+    transform: rotate(180deg);
+  }
+
+  .filter-badge {
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  /* Active filter chips */
+  .active-filters-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-chip:hover {
+    background: var(--accent);
+    filter: brightness(1.1);
+  }
+
+  .filter-chip .chip-x {
+    width: 14px;
+    height: 14px;
+    opacity: 0.8;
+  }
+
+  /* Hide filters content by default on mobile */
+  .filters-content {
+    display: none;
+    margin-top: 1rem;
+  }
+
+  .filters.expanded .filters-content {
+    display: block;
+  }
+
+  .prefs-actions {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .filter-btn .count {
+    font-size: 0.7rem;
+  }
+}

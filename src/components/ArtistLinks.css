@@ -1,0 +1,93 @@
+.artists-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.artist-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--hover-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.artist-name {
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artist-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.artist-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.artist-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.artist-link:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.artist-link.spotify:hover {
+  background: #1db954;
+  border-color: #1db954;
+  color: white;
+}
+
+.artist-link.apple:hover {
+  background: #fa243c;
+  border-color: #fa243c;
+  color: white;
+}
+
+.artist-link.soundcloud:hover {
+  background: #ff5500;
+  border-color: #ff5500;
+  color: white;
+}
+
+.artist-link.bandcamp:hover {
+  background: #1da0c3;
+  border-color: #1da0c3;
+  color: white;
+}
+
+@media (max-width: 500px) {
+  .artist-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .artist-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
